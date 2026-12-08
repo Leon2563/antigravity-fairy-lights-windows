@@ -74,6 +74,38 @@ powershell -ExecutionPolicy Bypass -File scripts\build.ps1 -SelfContained
 
 ---
 
+## 适配其他 AI 客户端 / Adapt to Other AI Clients
+
+本项目采用独立的透明穿透悬浮窗架构，仅通过 `src/AntigravityFairyLights/WindowTracker.cs` 中的 `IsTargetAntigravityWindow` 识别目标进程与窗口，因此可以轻松移植到 **Cursor、Windsurf、VS Code、Claude Desktop、Trae、Cherry Studio** 等任意 Windows 桌面客户端。
+
+### 中文提示词（直接复制给你的 AI 助手）
+
+> 将 `<目标客户端名称>` 替换为你的客户端（如 `Cursor`、`Claude`、`VS Code` 等）：
+
+```text
+请克隆仓库 https://github.com/Leon2563/antigravity-fairy-lights-windows，将其中的 Windows 圣诞彩灯透明悬浮窗适配到我当前使用的桌面客户端「<目标客户端名称>」：
+
+1. 先检查本机「<目标客户端名称>」运行时的真实进程名（ProcessName）、窗口类名与标题特征，修改 `src/AntigravityFairyLights/WindowTracker.cs` 中的目标窗口匹配逻辑（仅在目标窗口可见时显示，最小化、关闭或被遮挡时自动隐藏）。
+2. 保留原有的 C# + WPF 透明鼠标穿透悬浮窗、物理摆动、发光灯泡、小精灵动画、音效、系统托盘控制、低内存优化与 MIT 许可证署名，不修改目标客户端的任何核心文件。
+3. 根据目标窗口的标题栏高度与右上角控制按钮宽度，微调 `WindowTracker.cs` 中的 `DefaultHeadroomDip`、`MaximizedHeadroomDip` 和 `RightCaptionSafeZoneDip`，避免遮挡按钮或裁切小精灵帽子。
+4. 运行 `scripts\build.ps1` 完成全部单元测试并编译发布 EXE，部署到固定目录并创建桌面快捷方式。
+```
+
+### English Prompt (Copy & Paste to Your AI Agent)
+
+> Replace `<Target App Name>` with your app (e.g. `Cursor`, `Claude`, `Windsurf`, `VS Code`):
+
+```text
+Clone https://github.com/Leon2563/antigravity-fairy-lights-windows and adapt this Windows C# + WPF transparent fairy-lights overlay to track my desktop app "<Target App Name>":
+
+1. Inspect the running "<Target App Name>" process name, window class, and title on this machine, then update the target window matching logic in `src/AntigravityFairyLights/WindowTracker.cs` so the lights only appear when that window is visible and auto-hide when minimized, closed, or occluded.
+2. Preserve the standalone click-through WPF overlay, spring physics, vintage glowing bulbs, Repair Elf animations, synthesized chimes, system tray menu, memory optimizations, and MIT license attribution. Do not modify any core files of "<Target App Name>".
+3. Adjust `DefaultHeadroomDip`, `MaximizedHeadroomDip`, and `RightCaptionSafeZoneDip` in `WindowTracker.cs` if needed to fit the app's titlebar and window control buttons cleanly.
+4. Run `scripts\build.ps1` to pass all unit tests, build the EXE, deploy it to a permanent folder, and create a Desktop shortcut.
+```
+
+---
+
 ## 开源许可与致谢
 
 本项目遵循 MIT 许可证（见 [LICENSE](LICENSE)）。  
