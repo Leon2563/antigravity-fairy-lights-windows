@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>AntigravityFairyLights</AssemblyName>
+    <RootNamespace>AntigravityFairyLights</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Product>Antigravity Fairy Lights for Windows</Product>
+    <Authors>Rehat (Original), Windows Port</Authors>
+    <Description>Interactive spring-physics Christmas fairy lights + Repair Elf transparent overlay for Antigravity on Windows.</Description>
+    <Version>1.0.0</Version>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <RetainVMGarbageCollection>false</RetainVMGarbageCollection>
+    <ConserveMemory>9</ConserveMemory>
+  </PropertyGroup>
+</Project>
